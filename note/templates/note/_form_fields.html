@@ -1,0 +1,17 @@
+{% if form.non_field_errors %}
+<div class="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+    {{ form.non_field_errors }}
+</div>
+{% endif %}
+{% for field in form %}
+<div class="space-y-2">
+    <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-200">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}
+    <div class="text-xs leading-5 text-slate-500">{{ field.help_text|safe }}</div>
+    {% endif %}
+    {% for error in field.errors %}
+    <p class="text-sm text-rose-300">{{ error }}</p>
+    {% endfor %}
+</div>
+{% endfor %}
