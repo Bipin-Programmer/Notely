@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.shortcuts import render,redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login,logout
 from django.views.decorators.http import require_POST
@@ -60,6 +60,11 @@ def create_note(request):
 def view_notes(request):
     notes = Note.objects.filter(user=request.user)
     return render(request, 'note/view_notes.html', {'notes': notes})
+
+@login_required
+def note_detail(request, note_id):
+    note = get_object_or_404(Note, id=note_id, user=request.user)
+    return render(request, 'note/note_detail.html', {'note': note})
 
 @login_required
 def delete_note(request, note_id):
